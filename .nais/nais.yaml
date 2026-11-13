@@ -9,7 +9,8 @@ spec:
   image: {{ image }}
   schedule: {{ schedule }}
   timeZone: Europe/Oslo
-  ttlSecondsAfterFinished: 300
+  failedJobsHistoryLimit: 3
+  successfulJobsHistoryLimit: 3
   resources:
     limits:
       memory: 2Gi
