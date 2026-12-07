@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.3
       - name: Install cosign
-        uses: sigstore/cosign-installer@v3.9.1
+        uses: sigstore/cosign-installer@v4.1.4
         with:
           cosign-release: "v3.1.6"
       - name: Verify builder image
