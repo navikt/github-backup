@@ -3,15 +3,21 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/actions.lock': []
     '.github/workflows/ci.yml':
         - 'actions/checkout@v6.0.3'
         - 'nais/deploy@2d18f050f07b6a007864c6a57070ed915d571beb'
-        - 'nais/docker-build-push@f8bc7437f7549c2b08197152d781b98f8727a08a'
-        - 'sigstore/cosign-installer@v3.9.1'
+        - 'nais/docker-build-push@v1.0.1'
+        - 'sigstore/cosign-installer@v4.1.4'
 dependencies:
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
         ref: 'v5.0.5'
         commit: 'sha1-27d5ce7f107fe9357f9df03efb73ab90386fccae'
+        owner_id: 44036562
+        repo_id: 215566462
+    'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
+        ref: 'v6.1.0'
+        commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         owner_id: 44036562
         repo_id: 215566462
     'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb':
@@ -45,19 +51,19 @@ dependencies:
         uses:
             - 'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae'
             - 'aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514'
-    'docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf':
-        ref: 'v7.2.0'
-        commit: 'sha1-f9f3042f7e2789586610d6e8b85c8f03e5195baf'
+    'docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc':
+        ref: 'v7.4.0'
+        commit: 'sha1-c3c9e263c25d99ce0380d002d59b67737d91b0dc'
         owner_id: 5429470
         repo_id: 241092383
-    'docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2':
-        ref: 'v4.0.0'
-        commit: 'sha1-b45d80f862d83dbcd57f89517bcf500b2ab88fb2'
+    'docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121':
+        ref: 'v4.1.0'
+        commit: 'sha1-4907a6ddec9925e35a0a9e82d7399ccc52663121'
         owner_id: 5429470
         repo_id: 287743349
-    'docker/metadata-action@80c7e94dd9b9319bd5eb7a0e0fe9291e23a2a2e9':
-        ref: 'v6.1.0'
-        commit: 'sha1-80c7e94dd9b9319bd5eb7a0e0fe9291e23a2a2e9'
+    'docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302':
+        ref: 'v6.2.0'
+        commit: 'sha1-dc802804100637a589fabce1cb79ff13a1411302'
         owner_id: 5429470
         repo_id: 306769011
     'docker/setup-buildx-action@4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd':
@@ -70,52 +76,52 @@ dependencies:
         commit: 'sha1-7c6bc770dae815cd3e89ee6cdf493a5fab2cc093'
         owner_id: 71461757
         repo_id: 407242578
-    'nais/attest-sign@bb00e4baa4e7acd00b6aff2502b2dfed3d4fad40':
-        ref: 'v2.0.14'
-        commit: 'sha1-bb00e4baa4e7acd00b6aff2502b2dfed3d4fad40'
+    'nais/attest-sign@bd2c77d4b9823efbb63458e643ea4d5acab15734':
+        ref: 'v2.1.9'
+        commit: 'sha1-bd2c77d4b9823efbb63458e643ea4d5acab15734'
         owner_id: 29488289
         repo_id: 617411776
         uses:
-            - 'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae'
+            - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
             - 'aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25'
-            - 'oras-project/setup-oras@38de303aac69abb66f3e6255b7198bff35f323e3'
-            - 'sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6'
+            - 'oras-project/setup-oras@ac735097e22fe643015b0d19645f7c9a69942128'
+            - 'sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532'
     'nais/deploy@2d18f050f07b6a007864c6a57070ed915d571beb':
         ref: 'master'
         commit: 'sha1-2d18f050f07b6a007864c6a57070ed915d571beb'
         owner_id: 29488289
         repo_id: 166402203
-    'nais/docker-build-push@f8bc7437f7549c2b08197152d781b98f8727a08a':
-        ref: 'main'
-        commit: 'sha1-f8bc7437f7549c2b08197152d781b98f8727a08a'
+    'nais/docker-build-push@v1.0.1':
+        ref: 'v1.0.1'
+        commit: 'sha1-3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef'
         owner_id: 29488289
         repo_id: 590934741
         uses:
-            - 'docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf'
-            - 'docker/metadata-action@80c7e94dd9b9319bd5eb7a0e0fe9291e23a2a2e9'
-            - 'nais/attest-sign@bb00e4baa4e7acd00b6aff2502b2dfed3d4fad40'
-            - 'nais/login@d6ab5d83f735e9f155eb9d7d29cd20ae46820ea9'
-    'nais/login@d6ab5d83f735e9f155eb9d7d29cd20ae46820ea9':
-        ref: 'main'
-        commit: 'sha1-d6ab5d83f735e9f155eb9d7d29cd20ae46820ea9'
+            - 'docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc'
+            - 'docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302'
+            - 'nais/attest-sign@bd2c77d4b9823efbb63458e643ea4d5acab15734'
+            - 'nais/login@40b72a35a18ddf2ad74b632461139ab838cc2a2f'
+    'nais/login@40b72a35a18ddf2ad74b632461139ab838cc2a2f':
+        ref: 'v0'
+        commit: 'sha1-40b72a35a18ddf2ad74b632461139ab838cc2a2f'
         owner_id: 29488289
         repo_id: 591230608
         uses:
-            - 'docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2'
+            - 'docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121'
             - 'docker/setup-buildx-action@4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd'
             - 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093'
-    'oras-project/setup-oras@38de303aac69abb66f3e6255b7198bff35f323e3':
-        ref: 'v2.0.0'
-        commit: 'sha1-38de303aac69abb66f3e6255b7198bff35f323e3'
+    'oras-project/setup-oras@ac735097e22fe643015b0d19645f7c9a69942128':
+        ref: 'v2.0.4'
+        commit: 'sha1-ac735097e22fe643015b0d19645f7c9a69942128'
         owner_id: 81890686
         repo_id: 590286646
-    'sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6':
-        ref: 'v4.1.2'
-        commit: 'sha1-6f9f17788090df1f26f669e9d70d6ae9567deba6'
+    'sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532':
+        ref: 'v4.1.3'
+        commit: 'sha1-756fe2d284c7292c4e9b62c8a28f1e5629c59532'
         owner_id: 71096353
         repo_id: 351211695
-    'sigstore/cosign-installer@v3.9.1':
-        ref: 'v3.9.1'
-        commit: 'sha1-398d4b0eeef1380460a10c8013a76f728fb906ac'
+    'sigstore/cosign-installer@v4.1.4':
+        ref: 'v4.1.4'
+        commit: 'sha1-881c63bd87e38389154debd8331404ce7ca8a3ab'
         owner_id: 71096353
         repo_id: 351211695
